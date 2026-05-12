@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doomsi Launcher | Clean Edition</title>
+<style>
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --accent-color: #22c55e;
+    --text-color: #ffffff;
+    --body-bg: linear-gradient(-45deg, #0f172a, #1e293b, #1e1b4b, #0f172a);
+}
+
+[data-theme="light"] {
+    --glass-bg: rgba(0, 0, 0, 0.05);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --accent-color: #16a34a;
+    --text-color: #1e293b;
+    --body-bg: linear-gradient(-45deg, #f1f5f9, #e2e8f0, #cbd5e1, #f1f5f9);
+}
+
+[data-theme="ocean"] {
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --accent-color: #38bdf8;
+    --body-bg: linear-gradient(-45deg, #0c4a6e, #075985, #0369a1, #0c4a6e);
+}
+
+body {
+    margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif;
+    height: 100vh; overflow: hidden;
+    background: var(--body-bg);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    color: var(--text-color);
+    transition: 0.5s;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+}
+
+/* ЗАСТАВКА БЕЗ КАРТИНОК */
+#splash {
+    position:fixed; top:0; left:0; right:0; bottom:0;
+    background:#0f172a; display:flex; flex-direction: column; justify-content:center; align-items:center; z-index:1000;
+}
+.cube { width: 50px; height: 50px; background: var(--accent-color); margin-bottom: 20px; animation: rotate 2s infinite linear; }
+@keyframes rotate { from {transform: rotate(0deg);} to {transform: rotate(360deg);} }
+
+#content { display:flex; height:100vh; visibility: hidden; }
+
+/* МЕНЮ */
+#sidebar { width: 80px; display: flex; flex-direction: column; align-items: center; padding-top: 30px; order: 2; }
+.menu-btn { 
+    width: 55px; height: 55px; margin-bottom: 20px; cursor: pointer; 
+    display: flex; justify-content: center; align-items: center; 
+    transition: 0.3s; background: rgba(255,255,255,0.1); border-radius: 15px;
+    font-size: 24px; text-decoration: none;
+}
+.menu-btn:hover { transform: scale(1.1); background: var(--accent-color); }
+
+#main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 20px; }
+.block { display: none; flex-direction: column; width: 100%; max-width: 500px; animation: scaleIn 0.3s ease; }
+.block.active { display: flex; }
+
+@keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.server-card { display: flex; align-items: center; padding: 20px; margin: 15px 0; width: 100%; box-sizing: border-box; }
+.status-dot { width: 12px; height: 12px; background: #22c55e; border-radius: 50%; margin-right: 15px; box-shadow: 0 0 10px #22c55e; }
+
+.dl-btn {
+    padding: 15px 30px; border-radius: 12px; border: none; color: white !important;
+    font-weight: bold; cursor: pointer; transition: 0.3s; background: var(--accent-color);
+    text-decoration: none; margin: 10px; display: inline-block;
+}
+.dl-btn:hover { filter: brightness(1.2); transform: translateY(-2px); }
+
+.avatar-placeholder { width: 80px; height: 80px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 15px; }
+input, select { background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); padding: 12px; color: white; border-radius: 8px; width: 80%; outline: none; }
+</style>
+</head>
+<body data-theme="dark">
+
+<div id="splash">
+    <div class="cube"></div>
+    <h1 style="color: white; letter-spacing: 5px;">DOOMSI</h1>
+    <p style="color: grey;">LOADING...</p>
+</div>
+
+<div id="content">
+    <div id="main">
+	<!-- ГЛАВНАЯ -->
+        <div id="homeContent" class="block active">
+            <div class="glass" style="padding: 30px;">
+                <h1 style="margin:0">Doomsi Launcher</h1>
+                <p style="opacity: 0.7;">No Assets Edition (Stable)</p>
+                
+                <div style="margin: 20px 0;">
+                    <a href="#" class="dl-btn">DOWNLOAD WIN 10/11</a><br>
+                    <a href="#" class="dl-btn" style="background: #475569;">DOWNLOAD WIN 7</a>
+                </div>
+            </div>
+
+            <div class="glass server-card" style="margin-top: 20px;">
+                <div class="status-dot"></div>
+                <div style="text-align: left;">
+                    <b style="display: block; font-size: 20px;">FanTime</b>
+                    <small style="opacity: 0.8;">Online: <span id="onlineCount">0</span> / 100,000</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРОФИЛЬ -->
+        <div id="profileContent" class="block">
+            <div class="glass" style="padding: 40px;">
+                <div class="avatar-placeholder">👤</div>
+                <input type="text" id="nickInput" placeholder="Ваш ник">
+                <p>Настройки скина появятся позже</p>
+            </div>
+        </div>
+
+        <!-- НАСТРОЙКИ -->
+        <div id="settingsContent" class="block">
+            <div class="glass" style="padding: 40px;">
+                <h2>Оформление</h2>
+                <select id="themeSelect" onchange="changeTheme()">
+                    <option value="dark">Тёмная (Стекло)</option>
+                    <option value="light">Светлая</option>
+                    <option value="ocean">Океан</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- МЕНЮ -->
+    <div id="sidebar" class="glass" style="border-radius: 0; border: none; border-left: 1px solid var(--glass-border);">
+        <div class="menu-btn" onclick="showTab('homeContent')" title="Главная">🏠</div>
+        <div class="menu-btn" onclick="showTab('profileContent')" title="Профиль">👤</div>
+        <div class="menu-btn" onclick="showTab('settingsContent')" title="Настройки">⚙️</div>
+    </div>
+</div>
+
+<script>
+// Гарантированный вход на сайт через 1.5 секунды
+setTimeout(() => {
+    document.getElementById('splash').style.display = 'none';
+    document.getElementById('content').style.visibility = 'visible';
+}, 1500);
+
+function showTab(id) {
+    document.querySelectorAll('.block').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function changeTheme() {
+    const theme = document.getElementById('themeSelect').value;
+    document.body.setAttribute('data-theme', theme);
+}
+
+// Рандомный онлайн
+const online = Math.floor(Math.random() * 95000) + 1000;
+document.getElementById('onlineCount').innerText = online.toLocaleString();
+</script>
+
+</body>
+</html>
